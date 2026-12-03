@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordsprout — grow words one letter at a time</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="screen-start" class="screen">
+    <div class="sun" aria-hidden="true"></div>
+    <h1 class="logo">WORD<span class="logo-leaf">SPROUT</span></h1>
+    <p class="tagline">Grow words one letter at a time.</p>
+
+    <div class="howto panel">
+      <h2>How to play</h2>
+      <ol>
+        <li>You are planted a <strong>seed word</strong>, like
+          <span class="miniword">CAT</span>.</li>
+        <li><strong>Grow it</strong> by tucking in <strong>exactly one new
+          letter</strong> — anywhere — to make a longer real word:
+          <span class="miniword">CAT → CART → CHART → CHARTER…</span></li>
+        <li>Every letter of the old word must stay, in the same order.
+          No removing, no swapping, no rearranging.</li>
+        <li>Press <strong>Enter</strong> to grow. Longer words score more,
+          and a streak of grows in a row adds bonus points and bonus seconds.</li>
+        <li>A word that is not in the garden dictionary <em>wilts</em>:
+          −3 seconds. Stuck? <strong>Replant</strong> (Tab) for a fresh seed
+          at −2 seconds.</li>
+        <li>You have <strong>90 seconds</strong> of daylight. Grow the
+          tallest vine you can!</li>
+      </ol>
+      <p class="controls-line">⌨️ Type letters · <b>Enter</b> grow ·
+        <b>Backspace</b> delete · <b>Tab</b> replant — or click the
+        on-screen keys.</p>
+    </div>
+
+    <button id="btn-play" class="big-button">🌱 Plant the first seed</button>
+    <p id="best-line" class="best-line"></p>
+  </section>
+
+  <!-- ============ PLAY SCREEN ============ -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-box">
+        <span class="hud-label">Score</span>
+        <span id="hud-score" class="hud-value">0</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Streak</span>
+        <span id="hud-streak" class="hud-value">🌱 ×0</span>
+      </div>
+      <div class="hud-box hud-time">
+        <span class="hud-label">Daylight</span>
+        <span id="hud-time" class="hud-value">90</span>
+        <div class="time-bar"><div id="time-fill"></div></div>
+      </div>
+    </header>
+
+    <div class="garden-bed">
+      <div class="vine-wrap panel">
+        <h3 class="vine-title">Your vine</h3>
+        <svg id="vine" role="img" aria-label="A vine with one leaf per grown word"></svg>
+      </div>
+
+      <div class="bed-main">
+        <div class="panel current-panel">
+          <p class="panel-label">In the soil now — grow this word</p>
+          <div id="current-word" class="tiles"></div>
+          <p id="grow-hint" class="grow-hint"></p>
+        </div>
+
+        <div class="panel input-panel" id="input-panel">
+          <p class="panel-label">Your growing word — add exactly one letter</p>
+          <div id="input-word" class="tiles"></div>
+          <p id="message" class="message" role="status"></p>
+        </div>
+
+        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+
+        <div class="play-actions">
+          <button id="btn-grow" class="big-button small">Grow it ⏎</button>
+          <button id="btn-replant" class="ghost-button">Replant a new seed (Tab, −2s)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ END SCREEN ============ -->
+  <section id="screen-end" class="screen" hidden>
+    <h1 class="logo small-logo">The sun has set 🌇</h1>
+    <div class="panel results-panel">
+      <p class="final-score-label">Final score</p>
+      <p id="final-score" class="final-score">0</p>
+      <p id="new-best" class="new-best" hidden>🌟 New best score!</p>
+      <div class="stats-row">
+        <div class="stat"><span id="stat-grows" class="stat-value">0</span><span class="stat-label">words grown</span></div>
+        <div class="stat"><span id="stat-longest" class="stat-value">—</span><span class="stat-label">longest word</span></div>
+        <div class="stat"><span id="stat-streak" class="stat-value">0</span><span class="stat-label">best streak</span></div>
+      </div>
+      <p class="panel-label">The vine you grew</p>
+      <p id="final-chain" class="final-chain"></p>
+      <label class="share-label" for="share-text">Share your garden:</label>
+      <textarea id="share-text" readonly rows="3"></textarea>
+    </div>
+    <button id="btn-again" class="big-button">🌱 Grow another vine</button>
+  </section>
+
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
