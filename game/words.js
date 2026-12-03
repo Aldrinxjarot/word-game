@@ -457,11 +457,39 @@ year yell yellow yes yesterday yet yield you young your yours yourself youth
 zone
 `;
 
+// More common inflected forms — plurals, verb endings and comparatives —
+// so grown words more often have somewhere further to grow.
+const MORE_WORDS = `
+charts clogs roams feasts prints gleams causes sashes nets aids seeds weeds
+deeds needs reeds speeds spends stands strands brands grants plants slants
+chants graphs stamps camps lamps damps tramps clamps cramps swamps paths
+baths maths moths births earths hearths growths youths truths booths cloths
+clothes bathes breathes soothes wreathes sheaths loathes mouths lengths
+strengths widths depths breadths dreams creams streams gleam beams seams
+teams steams realms elms films helms whelms storms forms worms norms dorms
+arms farms harms charms warms swarms alarms firms terms germs perms herbs
+verbs curbs blurbs suburbs disturbs perturbs proverbs
+slaps claps traps snaps maps gaps caps taps laps saps napped zapped wrapped
+steps stops shops ships chips trips drips drops crops props flops slops
+mops tops cups pups sups sips tips dips lips flips slips clips zips nips
+hips pips rips gases buses fuses muses ruses lasses passes
+masses tosses losses bosses mosses fusses gasses kisses misses fizzes
+buzzes jazzes
+`;
+
 // The dictionary as a Set for O(1) lookups, plus the words grouped by length
-// so the game can deal seed words of a chosen size.
+// so the game can deal seed words of a chosen size. Two systematic
+// inflections are folded in, because both are a single inserted letter —
+// the game's only move: a plural/verb -s for words not already ending in
+// s (CATS, HOPES), and a past-tense -d for words ending in e (HOPED,
+// STARED). That keeps far more grown words growable.
 export const WORD_SET = new Set(
-  RAW_WORDS.split(/\s+/).filter((w) => w.length >= 3),
+  (RAW_WORDS + MORE_WORDS).split(/\s+/).filter((w) => w.length >= 3),
 );
+for (const word of [...WORD_SET]) {
+  if (!word.endsWith('s')) WORD_SET.add(`${word}s`);
+  if (word.endsWith('e')) WORD_SET.add(`${word}d`);
+}
 
 const byLength = new Map();
 for (const word of WORD_SET) {

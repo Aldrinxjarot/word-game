@@ -5,8 +5,12 @@
 // first user gesture (browsers refuse audio before one).
 
 let ctx = null;
+let gestured = false;
+window.addEventListener('pointerdown', () => { gestured = true; }, { once: true });
+window.addEventListener('keydown', () => { gestured = true; }, { once: true });
 
 function audioContext() {
+  if (!gestured) return null;
   if (ctx === null) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
